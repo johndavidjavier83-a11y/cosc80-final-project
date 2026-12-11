@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CPU Scheduling Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main>
+
+    <h1>CPU Scheduling Simulator</h1>
+
+    <p class="lead">
+        Edit the process table, pick an algorithm, and run the simulation.
+        All times are in milliseconds (ms).
+    </p>
+
+    <!-- Process Input -->
+    <section>
+        <h2>Process Input</h2>
+
+        <div class="scroll">
+            <table id="proc">
+                <thead>
+                    <tr>
+                        <th>Process</th>
+                        <th>Arrival Time (ms)</th>
+                        <th>Burst Time (ms)</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="row process-buttons">
+            <button id="add">Add Process</button>
+            <button id="remove">Remove Last Process</button>
+        </div>
+    </section>
+
+
+    <!-- Algorithm -->
+    <section>
+
+        <h2>Algorithm</h2>
+
+        <div class="row">
+
+            <label>
+                Algorithm
+
+                <select id="algo">
+                    <option value="fcfs">FCFS</option>
+                    <option value="sjf">SJF (Non-Preemptive)</option>
+                    <option value="prio">Priority (Non-Preemptive)</option>
+                    <option value="rr">Round Robin</option>
+                </select>
+            </label>
+
+
+            <label id="tqWrap" class="hidden">
+                Time Quantum (ms)
+
+                <input
+                    type="number"
+                    id="tq"
+                    value="4"
+                    min="1"
+                    step="1"
+                >
+            </label>
+
+
+            <button class="primary" id="run">
+                Run Simulation
+            </button>
+
+            <button id="reset">
+                Reset
+            </button>
+
+        </div>
+
+        <p id="err" role="alert"></p>
+
+    </section>
+
+
+    <!-- Gantt Chart -->
+    <section id="out" class="hidden">
+
+        <h2>Gantt Chart (ms)</h2>
+
+        <div class="scroll">
+
+            <div id="gantt" class="gantt"></div>
+
+            <div id="ticks" class="ticks"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Results -->
+    <section id="res" class="hidden">
+
+        <h2>Results</h2>
+
+        <div class="scroll">
+
+            <table id="rt">
+
+                <thead>
+                    <tr>
+                        <th>Process</th>
+                        <th>AT (ms)</th>
+                        <th>BT (ms)</th>
+                        <th>CT (ms)</th>
+                        <th>TAT (ms)</th>
+                        <th>WT (ms)</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="sum" id="sum"></div>
+
+    </section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
